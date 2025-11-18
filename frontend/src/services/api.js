@@ -13,7 +13,7 @@ export const customersAPI = {
   getById: (id) => api.get(`/customers/${id}`),
   create: (data) => api.post('/customers', data),
   update: (id, data) => api.put(`/customers/${id}`, data),
-  delete: (id) => api.delete(`/customers/${id}`), // Make sure this exists
+  delete: (id) => api.delete(`/customers/${id}`), 
 };
 
 // Products API
@@ -31,10 +31,5 @@ export const invoicesAPI = {
   create: (invoice) => api.post('/invoices', invoice),
 };
 
-// Health check API
-export const healthAPI = {
-  getStatus: () => api.get('/health/status'),
-  pingDatabase: () => api.get('/health/ping'),
-};
 
 export default api;
