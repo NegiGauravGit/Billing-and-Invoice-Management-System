@@ -18,7 +18,7 @@ class Customer {
     return new Promise((resolve, reject) => {
       const { name, email, phone, address } = customer;
       
-      console.log('🛠️ Executing SQL:', `INSERT INTO customers (name, email, phone, address) VALUES ("${name}", "${email}", "${phone}", "${address}")`);
+      console.log(' Executing SQL:', `INSERT INTO customers (name, email, phone, address) VALUES ("${name}", "${email}", "${phone}", "${address}")`);
       
       db.query(
         'INSERT INTO customers (name, email, phone, address) VALUES (?, ?, ?, ?)',
@@ -40,7 +40,7 @@ class Customer {
     return new Promise((resolve, reject) => {
       const { name, email, phone, address } = customer;
       
-      console.log('🛠️ Executing SQL:', `UPDATE customers SET name="${name}", email="${email}", phone="${phone}", address="${address}" WHERE id=${id}`);
+      console.log(' Executing SQL:', `UPDATE customers SET name="${name}", email="${email}", phone="${phone}", address="${address}" WHERE id=${id}`);
       
       db.query(
         'UPDATE customers SET name = ?, email = ?, phone = ?, address = ? WHERE id = ?',
@@ -60,7 +60,7 @@ class Customer {
 
   static delete(id) {
     return new Promise((resolve, reject) => {
-      console.log('🛠️ Executing SQL:', `DELETE FROM customers WHERE id=${id}`);
+      console.log(' Executing SQL:', `DELETE FROM customers WHERE id=${id}`);
       
       db.query(
         'DELETE FROM customers WHERE id = ?',

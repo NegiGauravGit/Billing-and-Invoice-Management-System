@@ -22,8 +22,6 @@ router.post('/', async (req, res) => {
   try {
     const { name, email, phone, address } = req.body;
     
-    console.log('Creating new customer:', { name, email, phone, address });
-    
     if (!name) {
       return res.status(400).json({ 
         error: 'Name is required' 
@@ -31,8 +29,6 @@ router.post('/', async (req, res) => {
     }
 
     const result = await Customer.create({ name, email, phone, address });
-    
-    console.log('Customer created with ID:', result.insertId);
     
     res.json({ 
       message: 'Customer created successfully', 
@@ -53,8 +49,6 @@ router.put('/:id', async (req, res) => {
     const customerId = req.params.id;
     const { name, email, phone, address } = req.body;
     
-    console.log('Updating customer:', { customerId, name, email, phone, address });
-    
     if (!name) {
       return res.status(400).json({ 
         error: 'Name is required' 
@@ -68,8 +62,6 @@ router.put('/:id', async (req, res) => {
         error: 'Customer not found' 
       });
     }
-    
-    console.log('Customer updated successfully, ID:', customerId);
     
     res.json({ 
       message: 'Customer updated successfully' 
